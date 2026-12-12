@@ -1,0 +1,6 @@
+{
+  "name": "Vela Focus",
+  "description": "Personal study and work focus companion with OS-level app blocking, strict mode lock screen timer, voice AI assistant, usage reports, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

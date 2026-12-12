@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-velafocu-afd1d0d9-f7a4-4b4d-924c-4820d154ab63</string>
+    <string name="recaptcha_site_key" translatable="false">6LdNVEUuAAAAAIxi2xR_WGbJc6MAbMKobJIDP85C</string>
+</resources>

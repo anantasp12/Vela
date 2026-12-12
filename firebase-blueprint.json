@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user Vela Focus preferences, blocked package list, and active cloud session state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "DARK", "LIGHT"] },
+        "voiceGender": { "type": "string", "enum": ["FEMALE", "MALE"] },
+        "strictModeEnabled": { "type": "boolean" },
+        "blockedPackages": { "type": "array", "description": "Package names selected for focus blocking" },
+        "activeSessionEndEpochMs": { "type": "integer", "description": "Epoch ms when active session ends, or 0" },
+        "activeSessionMode": { "type": "string", "enum": ["NONE", "STUDY", "WORK"] },
+        "activeSessionStrict": { "type": "boolean" },
+        "activeSessionDurationMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "themeMode",
+        "voiceGender",
+        "strictModeEnabled",
+        "blockedPackages",
+        "activeSessionEndEpochMs",
+        "activeSessionMode",
+        "activeSessionStrict",
+        "activeSessionDurationMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSchedule": {
+      "title": "FocusSchedule",
+      "description": "Recurring daily or weekly study/work schedule with archive-only protection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "mode": { "type": "string", "enum": ["STUDY", "WORK"] },
+        "startMinuteOfDay": { "type": "integer" },
+        "endMinuteOfDay": { "type": "integer" },
+        "daysOfWeek": { "type": "array", "description": "Days 1 (Mon) through 7 (Sun)" },
+        "enabled": { "type": "boolean" },
+        "strictLocked": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "label",
+        "mode",
+        "startMinuteOfDay",
+        "endMinuteOfDay",
+        "daysOfWeek",
+        "enabled",
+        "strictLocked",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Historical and active study or work focus timer session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["STUDY", "WORK"] },
+        "plannedMinutes": { "type": "integer" },
+        "completedMinutes": { "type": "integer" },
+        "strictEnforced": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "ENDED_EARLY"] },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD local date key" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "plannedMinutes",
+        "completedMinutes",
+        "strictEnforced",
+        "status",
+        "dateKey",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Real-time daily focus metrics starting at zero with zero-deletion protection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "focusMinutes": { "type": "integer" },
+        "studyMinutes": { "type": "integer" },
+        "workMinutes": { "type": "integer" },
+        "completedSessions": { "type": "integer" },
+        "blockedAttempts": { "type": "integer" },
+        "emergencyOpens": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "focusMinutes",
+        "studyMinutes",
+        "workMinutes",
+        "completedSessions",
+        "blockedAttempts",
+        "emergencyOpens",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusTask": {
+      "title": "FocusTask",
+      "description": "Personal study or work task managed manually or by Voice AI, archive-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["STUDY", "WORK", "PERSONAL"] },
+        "completed": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "completed",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryNote": {
+      "title": "MemoryNote",
+      "description": "Personal daily routine and memory notes used by the AI helper, archive-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "tag": { "type": "string", "enum": ["ROUTINE", "STUDY", "GOAL", "NOTE"] },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "content",
+        "tag",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Voice AI conversation history, archive-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "text": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "actionSummary",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "Server-enforced per-user trial and owner-controlled subscription record (zero-deletion).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "email": { "type": "string", "description": "Google account email of the user" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "status": { "type": "string", "enum": ["TRIAL", "ACTIVE", "LIFETIME", "REVOKED"] },
+        "planLabel": { "type": "string", "description": "Human-readable plan label e.g. Free Trial, Monthly Pass, Lifetime" },
+        "expiresAtEpochMs": { "type": "integer", "description": "UTC epoch ms when ACTIVE pass expires (0 for TRIAL or LIFETIME)" },
+        "renewalRequested": { "type": "boolean", "description": "Whether user requested access renewal from the Owner" },
+        "requestNote": { "type": "string", "description": "Optional note sent by user with renewal request" },
+        "revokedReason": { "type": "string", "description": "Optional owner note shown when access is revoked" },
+        "aiEnabled": { "type": "boolean", "description": "Owner-controlled per-user AI access toggle" },
+        "neuralVoiceEnabled": { "type": "boolean", "description": "Owner-controlled per-user cloud neural voice toggle" },
+        "dailyAiLimitOverride": { "type": "integer", "description": "-1 uses global limit, 0 blocks AI, 1..500 sets custom daily limit" },
+        "trialStartedAt": { "type": "string", "format": "date-time", "description": "Immutable server timestamp when free trial began" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "email",
+        "displayName",
+        "status",
+        "planLabel",
+        "expiresAtEpochMs",
+        "renewalRequested",
+        "requestNote",
+        "revokedReason",
+        "trialStartedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessControlConfig": {
+      "title": "AccessControlConfig",
+      "description": "Global owner-controlled free trial settings, AI credit protection policy, and live in-app update broadcast.",
+      "type": "object",
+      "properties": {
+        "allowNewTrials": { "type": "boolean", "description": "Whether new users automatically receive a free trial" },
+        "defaultTrialDays": { "type": "integer", "description": "Free trial duration in days (0 to 30)" },
+        "ownerContactNote": { "type": "string", "description": "Message shown on the Subscription Required lock screen" },
+        "latestVersionCode": { "type": "integer", "description": "Latest published Android versionCode for update prompts" },
+        "latestVersionName": { "type": "string", "description": "Human-readable version label e.g. 1.1" },
+        "updateDownloadUrl": { "type": "string", "description": "Optional HTTPS download or Play Store link" },
+        "updateNotes": { "type": "string", "description": "Short release notes shown in the update banner" },
+        "forceUpdate": { "type": "boolean", "description": "Whether older versions must update before continuing" },
+        "defaultDailyAiLimit": { "type": "integer", "description": "Global daily AI message cap for non-owner users (0 to 500)" },
+        "allowAiInTrial": { "type": "boolean", "description": "Whether free trial users can access AI Helper" },
+        "allowNeuralVoiceForUsers": { "type": "boolean", "description": "Whether non-owner users get cloud neural voice (off uses free device voice)" },
+        "useLiteModelForUsers": { "type": "boolean", "description": "Whether non-owner users route to the lighter lower-cost AI model" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "allowNewTrials",
+        "defaultTrialDays",
+        "ownerContactNote",
+        "latestVersionCode",
+        "latestVersionName",
+        "updateDownloadUrl",
+        "updateNotes",
+        "forceUpdate",
+        "defaultDailyAiLimit",
+        "allowAiInTrial",
+        "allowNeuralVoiceForUsers",
+        "useLiteModelForUsers",
+        "updatedAt"
+      ]
+    },
+    "DailyAiUsage": {
+      "title": "DailyAiUsage",
+      "description": "Monotonically increasing cloud daily AI message counter per user (cannot be decremented or deleted).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD local date key" },
+        "messageCount": { "type": "integer", "description": "Number of AI messages used today" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DeviceTrial": {
+      "title": "DeviceTrial",
+      "description": "Immutable one-trial-per-device registry keyed by SHA-256 hash of Android ID.",
+      "type": "object",
+      "properties": {
+        "deviceHash": { "type": "string", "description": "64-char lowercase SHA-256 hex hash of device ID" },
+        "firstUserId": { "type": "string", "description": "UID of the first account that claimed a trial on this device" },
+        "firstEmail": { "type": "string", "description": "Google email of the first account on this device" },
+        "trialStartedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "deviceHash",
+        "firstUserId",
+        "firstEmail",
+        "trialStartedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user settings, blocked app packages, and active session mirror."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/FocusSchedule" },
+      "description": "User recurring study and work blocking schedules (archive-only)."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "User focus session logs (archive-only)."
+    },
+    "/users/{userId}/daily_reports/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyReport" },
+      "description": "Daily usage counters starting at zero (archive-only / no delete)."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/FocusTask" },
+      "description": "Personal study and work tasks (archive-only)."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryNote" },
+      "description": "Routine and memory notes for the AI companion (archive-only)."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "AI helper conversation history (archive-only)."
+    },
+    "/users/{userId}/ai_usage/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyAiUsage" },
+      "description": "Monotonically increasing daily AI message counter (cannot be decremented or deleted)."
+    },
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/UserSubscription" },
+      "description": "Real-time per-user trial and owner-controlled subscription record (zero-deletion)."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AccessControlConfig" },
+      "description": "Global access control, AI quota policy, and app update configuration (settingId = access_control)."
+    },
+    "/device_trials/{deviceHash}": {
+      "schema": { "$ref": "#/entities/DeviceTrial" },
+      "description": "Immutable one-trial-per-device claim lock keyed by SHA-256 device hash."
+    }
+  }
+}

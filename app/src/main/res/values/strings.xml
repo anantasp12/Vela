@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Vela Focus</string>
+    <string name="accessibility_service_description">Vela Focus uses Accessibility only during active Study or Work sessions to block selected distracting apps and protect Strict Mode settings. Calls, SMS, government apps, and AI apps always stay open.</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps_time">Apps &amp; Time</string>
+    <string name="tab_ai_helper">AI Helper</string>
+    <string name="tab_reports">Reports</string>
+    <string name="tab_settings">Settings</string>
+    <string name="strict_mode_title">Strict Mode</string>
+    <string name="strict_mode_explanation">Locks your timer, schedules, and blocked apps until time ends. You cannot stop early or turn off settings.</string>
+    <string name="emergency_bar_title">Always Open Emergency Bar</string>
+    <string name="zero_deletion_note">Zero-Deletion Protection: Your tasks, schedules, memories, and history are archived safely and never permanently deleted.</string>
+</resources>
